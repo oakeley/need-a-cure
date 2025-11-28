@@ -1,0 +1,46 @@
+{
+  "ollama": {
+    "base_url": "http://localhost:11434",
+    "model": "mistral:7b",
+    "timeout": 600,
+    "num_thread": 40
+  },
+  "api_limits": {
+    "data_gouv_fr": {
+      "requests_per_minute": 30,
+      "requests_per_hour": 1000
+    },
+    "hetio": {
+      "requests_per_minute": 60,
+      "requests_per_hour": 3000
+    },
+    "kegg": {
+      "requests_per_minute": 10,
+      "requests_per_hour": 600
+    }
+  },
+  "data_sources": {
+    "local_data_dir": "data",
+    "cache_dir": "cache",
+    "rag_db_path": "tokenized_rag_database.db",
+    "embedding_path": "embeddings.pkl",
+    "trials_json": "trials.json",
+    "hdf5_reports_dir": "data/reports"
+  },
+  "logging": {
+    "level": "INFO",
+    "log_file": "unmet_need_analysis.log",
+    "log_format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  },
+  "analysis": {
+    "min_correlation_threshold": 0.7,
+    "max_graph_path_length": 5,
+    "min_evidence_count": 2,
+    "max_trials_to_load": 100000,
+    "unmet_need_criteria": {
+      "min_daly_score": 1000,
+      "min_prevalence": 0.0001,
+      "max_approved_treatments": 1
+    }
+  }
+}
